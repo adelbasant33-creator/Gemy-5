@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مفاجأة</title>
+    <style>
+        body { margin: 0; padding: 0; background-color: #ffb6c1; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; display: flex; justify-content: center; align-items: center; min-height: 100vh; text-align: center; }
+        .container { background: white; padding: 30px; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.2); width: 90%; max-width: 400px; display: none; }
+        #password-screen { display: block; }
+        input { padding: 10px; margin: 10px 0; width: 80%; border: 2px solid #ff69b4; border-radius: 5px; text-align: center; font-size: 16px; }
+        button { background-color: #ff1493; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; font-size: 16px; margin-top: 10px; }
+        .rose-btn { font-size: 80px; background: none; border: none; cursor: pointer; animation: bounce 2s infinite; }
+        @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
+        .message-text { font-size: 18px; color: #333333; line-height: 1.8; margin-bottom: 20px; text-align: justify; font-weight: bold; }
+        video, audio { width: 100%; border-radius: 10px; outline: none; margin-top: 10px; }
+        video { background-color: #000; max-height: 250px; }
+        .quote-text { font-size: 18px; font-weight: bold; color: black; margin: 20px 0; direction: rtl; line-height: 1.6; display: none; }
+        #myAudio { display: none; }
+    </style>
+</head>
+<body>
+
+    <div id="password-screen" class="container">
+        <h2>Enter Password 💌</h2>
+        <input type="text" id="passInput" placeholder="اكتبي كلمة السر هنا...">
+        <br>
+        <button onclick="checkPassword()">Unlock 💖</button>
+        <p id="error-msg" style="color:red; display:none;">كلمة السر غلط، حاولي تاني!</p>
+    </div>
+
+    <div id="rose-screen" class="container">
+        <h2>دوسي على الوردة 🌹</h2>
+        <button class="rose-btn" onclick="showScreen('message-screen')">🌹</button>
+    </div>
+
+    <div id="message-screen" class="container">
+        <div class="message-text">
+            <p>عارفة أن الزمن والوقت وكل حاجة ضدنا بس صدقيني الموضوع راح في اتجاه عُمري ما كنت متخيلة نوصل ليه مش مجرد يوم ولا اتنين سنين وسنين عدت في ثواني ومعتقدش انها تتهدم في نفس الوقت</p>
+            <p>أتمنى نتكلم وتفهمي بجد أني والله ما كنت قاصدة مردش او اي حاجة من كل ده وأول ما عرفت بتعبك أنا كنت هنزل واجيلك ع طول لولا أني تعبت كالعادة وكل مرة أحاول اكلمك يا تحصل مصيبة يا أتردد ولما قررت لقيت حاجات كتير اتغيرت من عندك مش عارفة برضو المحاولة دي هتفيد بحاجة ولا لأ هترجعلي صاحبتي ولا لأ لكني محبتش ابدأ رمضان وحياتي من غير أصحابي فأتمنى بجد أننا نفتكر ذكريات الحلو قبل الوحش ونرجع كان نفسي اشاركك في كل حاجة بجد ده أنتِ أول فرحة لينا!🥹
+            الموضوع صعب اوي بجد وعقلي مش مستوعبه نهائي كان نفسي أجيبلك حاجة أكبر من كده بكتير بس يارب يعجبوكي وتقبليهم ويزينوا بيتك الجميل وأشوفك أسعد واحدة في الدنيا وربنا يحمي البيت ويحفظه ويحميكم من أي عين وحشة في الدُنيا ويعفو عنك ويرضى عليكي وتكوني في عفو وعافية 💗</p>
+        </div>
+        <button onclick="showScreen('media-screen')">التالي 🎀</button>
+    </div>
+
+    <div id="media-screen" class="container">
+        <video id="myVideo" controls playsinline>
+            <source src="https://files.catbox.moe/ryy93x.mp4" type="video/mp4">
+        </video>
+        <div id="myText" class="quote-text">
+            <p>البُعد ساعات بيبقى 'فصلة' مش 'نهاية'.. والقلوب اللي شارية بعض، بتعرف ترجع لبعض مهما السكة طولت</p>
+        </div>
+        <audio id="myAudio" controls>
+            <source src="https://files.catbox.moe/6ji1t0.mp3" type="audio/mpeg">
+        </audio>
+    </div>
+
+    <script>
+        function unlockMedia() {
+            const video = document.getElementById('myVideo');
+            const audio = document.getElementById('myAudio');
+            video.play().then(() => { video.pause(); }).catch(e => {});
+            audio.play().then(() => { audio.pause(); }).catch(e => {});
+        }
+
+        function checkPassword() {
+            var pass = document.getElementById('passInput').value.trim();
+            if(pass === 'ونس') {
+                unlockMedia();
+                document.getElementById('password-screen').style.display = 'none';
+                document.getElementById('rose-screen').style.display = 'block';
+            } else {
+                document.getElementById('error-msg').style.display = 'block';
+            }
+        }
+
+        function showScreen(screenId) {
+            document.getElementById('rose-screen').style.display = 'none';
+            document.getElementById('message-screen').style.display = 'none';
+            document.getElementById(screenId).style.display = 'block';
+            if(screenId === 'media-screen') {
+                document.getElementById('myVideo').play();
+            }
+        }
+
+        document.getElementById('myVideo').onended = function() {
+            // 1. إظهار الجملة فوراً
+            document.getElementById('myText').style.display = 'block';
+            
+            // 2. الانتظار لمدة 3 ثوانٍ قبل تشغيل الأغنية
+            setTimeout(function() {
+                var audio = document.getElementById('myAudio');
+                audio.style.display = 'block';
+                audio.play().catch(err => {
+                    console.log("محتاج تفاعل يدوي، لكن المفروض يشتغل!");
+                });
+            }, 3000); // 3000 مللي ثانية تعني 3 ثوانٍ
+        };
+    </script>
+</body>
+</html>
